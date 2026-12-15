@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EU Karriere</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0B1340',
+              deep: '#131B4D',
+              royal: '#133A82',
+            },
+            skybrand: {
+              DEFAULT: '#52C4F7',
+              bright: '#38BDF8',
+              ice: '#E3F5FF',
+              soft: '#EBF8FF',
+              mint: '#C8FAF0',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #0B1340;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    .accent-serif {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 600;
+      color: #133A82;
+    }
+
+    img[src=""] {
+      display: inline-block;
+      background-color: #F1F8FD;
+      border: 1.5px dashed #93C5FD;
+      position: relative;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      object-fit: cover;
+    }
+
+    img.img-dark-slot[src=""] {
+      background-color: #172033;
+      border: 1.5px dashed #3B82F6;
+      color: #94A3B8;
+    }
+
+    .arch-frame {
+      border-radius: 999px 999px 0 0;
+    }
+
+    .bg-royal-gradient {
+      background: linear-gradient(145deg, #0D2D7A 0%, #1B5ED6 100%);
+    }
+
+    .bg-dot-subtle {
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-skybrand selection:text-navy">
+
+  <header id="home" class="relative bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-5 pb-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 focus:outline-none">
+        <img
+          src=""
+          alt="EU Karrriere Logo"
+          class="w-11 h-11 rounded-xl shrink-0"
+        />
+        <div class="leading-none">
+          <span class="block text-xl sm:text-2xl font-extrabold tracking-tight text-navy">EU</span>
+          <span class="block text-xl sm:text-2xl font-extrabold tracking-tight text-navy">Karriere<sup class="text-[10px] font-bold ml-0.5">TM</sup></span>
+        </div>
+      </a>
+
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        onclick="toggleMobileMenu()"
+        aria-label="Toggle Menu"
+        class="md:hidden px-3.5 py-2.5 rounded-xl bg-skybrand-ice text-navy font-semibold text-sm border border-sky-200"
+      >
+        Menu
+      </button>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-2 lg:gap-4">
+        <a href="#home" data-nav="home" onclick="setActiveNav('home')" class="nav-pill px-6 py-2.5 rounded-full text-sm font-semibold bg-skybrand-soft text-navy">Home</a>
+        <a href="#journey" data-nav="about" onclick="setActiveNav('about')" class="nav-pill px-5 py-2.5 rounded-full text-sm font-semibold text-navy hover:bg-skybrand-soft">About</a>
+        <a href="#courses" data-nav="courses" onclick="setActiveNav('courses')" class="nav-pill px-5 py-2.5 rounded-full text-sm font-semibold text-navy hover:bg-skybrand-soft">Courses</a>
+        <a href="#insights" data-nav="press" onclick="setActiveNav('press')" class="nav-pill px-5 py-2.5 rounded-full text-sm font-semibold text-navy hover:bg-skybrand-soft">Press</a>
+        <button
+          type="button"
+          onclick="openInquiryModal('General Inquiry')"
+          class="px-5 py-2.5 rounded-full text-sm font-semibold text-navy hover:bg-skybrand-soft"
+        >
+          Contact us
+        </button>
+      </nav>
+    </div>
+
+    <div id="mobileNavPanel" class="hidden md:hidden px-4 pb-4 border-t border-slate-100 bg-white">
+      <div class="flex flex-col gap-2 pt-3">
+        <a href="#home" onclick="setActiveNav('home'); toggleMobileMenu()" class="px-4 py-2.5 rounded-xl bg-skybrand-soft text-navy font-semibold text-sm">Home</a>
+        <a href="#journey" onclick="setActiveNav('about'); toggleMobileMenu()" class="px-4 py-2.5 rounded-xl text-navy font-semibold text-sm hover:bg-skybrand-soft">About</a>
+        <a href="#courses" onclick="setActiveNav('courses'); toggleMobileMenu()" class="px-4 py-2.5 rounded-xl text-navy font-semibold text-sm hover:bg-skybrand-soft">Courses</a>
+        <a href="#insights" onclick="setActiveNav('press'); toggleMobileMenu()" class="px-4 py-2.5 rounded-xl text-navy font-semibold text-sm hover:bg-skybrand-soft">Press</a>
+        <button type="button" onclick="toggleMobileMenu(); openInquiryModal('General Inquiry')" class="text-left px-4 py-2.5 rounded-xl bg-skybrand text-navy font-bold text-sm">Contact us</button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-8 pb-16 lg:pt-14 lg:pb-24 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div class="lg:col-span-6 space-y-6 relative z-10">
+          <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-navy leading-[1.14] tracking-tight">
+            Launch Your Professional Career in UAE &amp; KSA
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 font-medium max-w-lg">
+            Build Your Life Abroad, Not Just A Career
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a
+              href="#courses"
+              class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-skybrand hover:bg-skybrand-bright text-navy font-bold text-sm sm:text-base shadow-sm"
+            >
+              Explore Courses
+            </a>
+            <button
+              type="button"
+              onclick="openInquiryModal('Career Counseling')"
+              class="inline-flex items-center justify-center px-7 py-4 rounded-full border border-slate-200 hover:border-navy text-navy font-semibold text-sm sm:text-base bg-white"
+            >
+              Book Free Consultation
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 relative">
+          <div class="hidden sm:flex items-center gap-1 text-skybrand-bright mb-3 pl-4" aria-hidden="true">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+            <svg class="w-4 h-4 -mt-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+          </div>
+
+          <div class="relative rounded-3xl bg-gradient-to-b from-sky-100/70 to-sky-200/60 p-4 sm:p-6 border border-sky-100">
+            <img
+              src=""
+              alt="EU Karriere Poster Display "
+              class="w-full h-72 sm:h-96 rounded-2xl"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="courses" class="bg-skybrand-ice py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
+            Trending courses
+          </h2>
+          <p id="coursesFilterLabel" class="text-sm text-slate-600 mt-1">
+            Showing top job-ready GCC certification programs
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button
+            id="resetCourseFilterBtn"
+            type="button"
+            onclick="resetCourseFilter()"
+            class="hidden px-5 py-3 rounded-full bg-white text-navy border border-slate-200 font-semibold text-sm"
+          >
+            Show Default (4)
+          </button>
+          <button
+            id="exploreAllBtn"
+            type="button"
+            onclick="toggleExploreAllCourses()"
+            class="px-7 py-3.5 rounded-full bg-skybrand hover:bg-skybrand-bright text-navy font-bold text-sm"
+          >
+            Explore All
+          </button>
+        </div>
+      </div>
+
+      <div id="trendingCoursesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      </div>
+    </div>
+  </section>
+
+  <section id="achievers" class="bg-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div class="lg:col-span-4 space-y-5">
+          <span class="inline-block px-4 py-2 rounded-lg bg-skybrand-mint text-navy font-bold text-xs sm:text-sm">
+            Hear From The
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy leading-tight">
+            Voices of <span class="accent-serif font-normal text-4xl sm:text-[42px]">Achievers</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Inspiring Stories Of Individuals Who Have <strong class="text-navy font-bold">Overcome Challenges</strong> And Achieved Extraordinary <strong class="text-navy font-bold">Success.</strong>
+          </p>
+          <div class="pt-4">
+            <img
+              src=""
+              alt="EU Karrriere Emblem Icon"
+              class="w-14 h-14 rounded-2xl"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-8">
+          <div class="bg-skybrand-ice rounded-3xl p-6 sm:p-10 relative">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-sky-100 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+
+              <div class="md:col-span-5">
+                <img
+                  id="achieverImage"
+                  src=""
+                  alt="Achiever Portrait"
+                  class="w-full h-64 sm:h-72 rounded-2xl"
+                />
+              </div>
+
+              <div class="md:col-span-7 space-y-5">
+                <div class="text-5xl font-black text-navy leading-none select-none">“</div>
+                <p id="achieverQuote" class="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit. Odit, nisi inventore? Quod quas nihil totam! Reprehenderit similique aliquam, esse qui laudantium eos sunt est voluptates quod quos cupiditate atque magnam aperiam quae at sint eaque optio exercitationem eius quo architecto delectus ab, labore aut! Quia, tempore enim.
+                </p>
+                <div class="pt-2 flex items-center justify-between">
+                  <p id="achieverAuthor" class="text-sm sm:text-base font-bold text-navy">
+                    - Allen, CFA Charterholder
+                  </p>
+                  <span id="achieverCounter" class="text-xs font-semibold text-slate-400">
+                    1 / 3
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <button
+                  type="button"
+                  onclick="prevAchiever()"
+                  aria-label="Previous Testimonial"
+                  class="w-10 h-10 rounded-full border border-slate-400 text-slate-700 hover:border-navy hover:text-navy flex items-center justify-center bg-transparent"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button
+                  type="button"
+                  onclick="nextAchiever()"
+                  aria-label="Next Testimonial"
+                  class="w-10 h-10 rounded-full border border-slate-400 text-slate-700 hover:border-navy hover:text-navy flex items-center justify-center bg-transparent"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+              <span class="text-xs font-semibold text-navy/60">Verified Alumni Stories</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey" class="bg-white py-6 lg:py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="bg-skybrand-ice rounded-[32px] p-6 sm:p-10 lg:p-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-4 space-y-5">
+            <span class="inline-block px-4 py-2 rounded-lg bg-skybrand text-navy font-bold text-xs sm:text-sm">
+              Welcome To EU Karrriere
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-navy leading-tight">
+              Your Career Journey
+              <span class="block accent-serif font-normal text-4xl sm:text-[42px] mt-1">Starts Here !</span>
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Discover Your Passion, Develop Your Skills, And Embark On A Fulfilling Career Path.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <div class="bg-sky-200/55 rounded-3xl p-5 sm:p-8 border border-sky-200/70">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+                <div class="md:col-span-6 bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
+                  <div class="space-y-4">
+                    <span id="journeyBadge" class="inline-block px-3.5 py-1.5 rounded-full bg-skybrand-ice text-navy-royal font-bold text-xs">
+                      Course Discovery
+                    </span>
+                    <h3 id="journeyTitle" class="text-xl sm:text-2xl font-extrabold text-navy">
+                      Find Your Course
+                    </h3>
+                    <p id="journeyDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      Select The Suitable Course, Subjects, Programs That Interest You.
+                    </p>
+                  </div>
+                  <div class="pt-5">
+                    <img
+                      src=""
+                      alt="Career Journey Step Illustration"
+                      class="w-full h-40 rounded-xl"
+                    />
+                  </div>
+                </div>
+
+                <div class="md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="bg-royal-gradient text-white rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+                    <div class="flex justify-end">
+                      <span class="w-9 h-9 rounded-lg border border-cyan-300/60 flex items-center justify-center text-cyan-300">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                      </span>
+                    </div>
+                    <div class="space-y-5 my-4">
+                      <div>
+                        <p class="text-3xl font-extrabold">04</p>
+                        <p class="text-xs text-sky-200 font-medium mt-0.5">Courses</p>
+                      </div>
+                      <div>
+                        <p class="text-3xl font-extrabold">03</p>
+                        <p class="text-xs text-sky-200 font-medium mt-0.5">Categories</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                      <span class="w-9 h-9 rounded-full border border-cyan-300 flex items-center justify-center text-cyan-300">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                      </span>
+                      <span id="journeyStepIndicator" class="text-xs font-semibold text-sky-200">Step 1 / 3</span>
+                    </div>
+                  </div>
+
+                  <div class="bg-white/95 rounded-2xl p-5 border border-sky-100 flex flex-col justify-between">
+                    <div class="space-y-3">
+                      <span id="journeyNextBadge" class="inline-block px-3 py-1 rounded-full bg-skybrand-ice text-navy-royal font-bold text-[11px]">
+                        GCC Placement
+                      </span>
+                      <h4 id="journeyNextTitle" class="text-lg font-extrabold text-navy leading-snug">
+                        Choose Your Destination
+                      </h4>
+                      <p id="journeyNextDesc" class="text-xs text-slate-600 leading-relaxed">
+                        We Have Specialized Courses For UAE And KSA And Other Countries Across GCC.
+                      </p>
+                    </div>
+                    <div class="pt-4">
+                      <img
+                        src=""
+                        alt="Next Step Illustration"
+                        class="w-full h-28 rounded-xl"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 flex items-center gap-3">
+                <button
+                  type="button"
+                  onclick="prevJourneyStep()"
+                  aria-label="Previous Journey Step"
+                  class="w-10 h-10 rounded-full border border-slate-400 text-slate-700 hover:border-navy hover:text-navy flex items-center justify-center bg-white/70"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button
+                  type="button"
+                  onclick="nextJourneyStep()"
+                  aria-label="Next Journey Step"
+                  class="w-10 h-10 rounded-full border border-slate-400 text-slate-700 hover:border-navy hover:text-navy flex items-center justify-center bg-white/70"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories" class="bg-white py-10 lg:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="bg-white rounded-[32px] border border-slate-200 p-6 sm:p-10 lg:p-12 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-4 space-y-5">
+            <span class="inline-block px-4 py-2 rounded-lg bg-skybrand text-navy font-bold text-xs sm:text-sm">
+              Explore Our Categories
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-navy leading-tight">
+              Popular Categories
+              <span class="block accent-serif font-normal text-3xl sm:text-[40px] mt-1">In Finance &amp; More</span>
+            </h2>
+            <p id="selectedCategorySummary" class="text-sm text-slate-600 leading-relaxed">
+              Selected Track: <strong class="text-navy">Tax Expert</strong> — Master UAE &amp; KSA VAT compliance, corporate tax filing, and Tally/Zoho accounting workflows.
+            </p>
+            <div class="pt-2">
+              <img
+                src=""
+                alt="EU Karriere Category Mark"
+                class="w-14 h-14 rounded-2xl"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-8">
+            <div class="bg-skybrand-ice rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-6 mb-8">
+                <img
+                  src=""
+                  alt="Category Explorer Illustration"
+                  class="w-40 h-28 rounded-2xl shrink-0"
+                />
+                <div class="bg-white/85 rounded-2xl p-4 border border-sky-200 w-full sm:w-auto flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-navy-royal">Recommended Program</span>
+                      <p id="categoryCourseTitle" class="text-base font-extrabold text-navy">Taxation &amp; VAT - UAE &amp; KSA</p>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="filterCoursesBySelectedCategory()"
+                      class="px-4 py-2 rounded-xl bg-skybrand text-navy font-bold text-xs"
+                    >
+                      View Matching Course
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="categoryPillsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" class="bg-white py-6 lg:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="bg-white rounded-[32px] border border-slate-200 p-6 sm:p-10 lg:p-12 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-4 space-y-5">
+            <span class="inline-block px-4 py-2 rounded-lg bg-skybrand text-navy font-bold text-xs sm:text-sm">
+              Meet The Masters
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-navy leading-tight">
+              Our <span class="accent-serif font-normal text-4xl sm:text-[42px]">Team</span>
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Successfully Guided And Onboarded Students Into Reputable Organizations Across The GCC.
+            </p>
+            <div class="pt-4">
+              <img
+                src=""
+                alt="EU Karriere Team Emblem"
+                class="w-14 h-14 rounded-2xl"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-8">
+            <div class="bg-[#050505] text-white rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-6 relative z-10">
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onclick="prevTeamMember()"
+                    aria-label="Previous Team Member"
+                    class="w-10 h-10 rounded-full border border-slate-600 text-white hover:border-skybrand hover:text-skybrand flex items-center justify-center"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="nextTeamMember()"
+                    aria-label="Next Team Member"
+                    class="w-10 h-10 rounded-full border border-slate-600 text-white hover:border-skybrand hover:text-skybrand flex items-center justify-center"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                </div>
+                <span id="teamCounter" class="text-xs font-semibold text-slate-400">1 / 4</span>
+              </div>
+
+              <svg class="w-full h-24 absolute bottom-12 left-0 pointer-events-none opacity-90" viewBox="0 0 600 120" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M-20 110 C 160 10, 420 10, 620 115" stroke="#00F5B8" stroke-width="8" stroke-linecap="round" />
+              </svg>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 items-end relative z-10 pt-2">
+                <div class="flex flex-col items-center text-center">
+                  <h3 id="teamPrimaryName" class="text-lg sm:text-xl font-bold text-white">
+                    Mohammed Murshid
+                  </h3>
+                  <p id="teamPrimaryRole" class="text-xs sm:text-sm text-slate-300 mt-1 mb-5">
+                    Financial Accounting
+                  </p>
+                  <div class="w-52 sm:w-56 h-64 sm:h-72 arch-frame bg-gradient-to-b from-blue-600 to-indigo-950 p-1.5 overflow-hidden">
+                    <img
+                      src=""
+                      alt="Primary Team Instructor Portrait"
+                      class="w-full h-full arch-frame img-dark-slot"
+                    />
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-center text-center">
+                  <h3 id="teamSecondaryName" class="text-base sm:text-lg font-semibold text-slate-300">
+                    Ayesha Siddiqui
+                  </h3>
+                  <p id="teamSecondaryRole" class="text-xs text-slate-400 mt-1 mb-5">
+                    GCC Taxation &amp; VAT Mentor
+                  </p>
+                  <div class="w-52 sm:w-56 h-64 sm:h-72 arch-frame border border-blue-700/80 bg-[#0A0F1D] p-1.5 overflow-hidden">
+                    <img
+                      src=""
+                      alt="Secondary Team Instructor Portrait"
+                      class="w-full h-full arch-frame img-dark-slot"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="destinations" class="bg-white py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-3 bg-skybrand-ice rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-sky-100">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy leading-snug">
+              Learn More
+              <span class="block">About</span>
+            </h2>
+            <span class="inline-block px-4 py-1.5 rounded-xl bg-skybrand text-navy font-extrabold text-xl sm:text-2xl">
+              EU Karriere
+            </span>
+          </div>
+          <div class="pt-8">
+            <img
+              src=""
+              alt="Learner with Laptop Illustration"
+              class="w-full h-48 rounded-2xl"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-9 flex flex-col gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="relative rounded-3xl overflow-hidden bg-slate-800 h-56 sm:h-60 flex flex-col items-center justify-center p-6 text-center">
+              <img
+                src=""
+                alt="Opportunities In KSA Cityscape"
+                class="absolute inset-0 w-full h-full img-dark-slot"
+              />
+              <div class="relative z-10 space-y-4">
+                <h3 class="text-lg sm:text-xl font-bold text-white drop-shadow">
+                  Opportunities In KSA
+                </h3>
+                <button
+                  type="button"
+                  onclick="openVideoModal('Opportunities In KSA', 'Explore high-demand finance, VAT compliance, and administrative career pathways in Riyadh, Jeddah, and Dammam.')"
+                  aria-label="Play Opportunities In KSA Video"
+                  class="w-12 h-12 rounded-full bg-skybrand hover:bg-skybrand-bright text-white flex items-center justify-center mx-auto shadow-md"
+                >
+                  <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="relative rounded-3xl overflow-hidden bg-slate-800 h-56 sm:h-60 flex flex-col items-center justify-center p-6 text-center">
+              <img
+                src=""
+                alt="Land Your Career In UAE Skyline"
+                class="absolute inset-0 w-full h-full img-dark-slot"
+              />
+              <div class="relative z-10 space-y-4">
+                <h3 class="text-lg sm:text-xl font-bold text-white drop-shadow">
+                  Land Your Career In UAE
+                </h3>
+                <button
+                  type="button"
+                  onclick="openVideoModal('Land Your Career In UAE', 'Discover how EU Karriere prepares graduates with UAE Corporate Tax, Tally Prime, and Zoho Books expertise for Dubai &amp; Abu Dhabi employers.')"
+                  aria-label="Play Land Your Career In UAE Video"
+                  class="w-12 h-12 rounded-full bg-skybrand hover:bg-skybrand-bright text-white flex items-center justify-center mx-auto shadow-md"
+                >
+                  <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative rounded-3xl overflow-hidden bg-slate-800 h-56 sm:h-64 flex flex-col items-center justify-center p-6 text-center">
+            <img
+              src=""
+              alt="Find Your Place At Qatar Doha Skyline"
+              class="absolute inset-0 w-full h-full img-dark-slot"
+            />
+            <div class="relative z-10 space-y-4">
+              <h3 class="text-lg sm:text-xl font-bold text-white drop-shadow">
+                Find Your Place At Qatar
+              </h3>
+              <button
+                type="button"
+                onclick="openVideoModal('Find Your Place At Qatar', 'Learn about corporate accounting, operations, and digital growth roles across Doha’s rapidly expanding business hubs.')"
+                aria-label="Play Find Your Place At Qatar Video"
+                class="w-12 h-12 rounded-full bg-skybrand hover:bg-skybrand-bright text-white flex items-center justify-center mx-auto shadow-md"
+              >
+                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="insights" class="bg-slate-50/70 py-14 lg:py-20 border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-3 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy leading-tight">
+              EU Karriere
+              <span class="block accent-serif font-normal text-3xl sm:text-4xl mt-1">Insights</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Essential Skills For Finance &amp; Accounting Jobs
+            </p>
+          </div>
+          <div class="pt-8">
+            <img
+              src=""
+              alt="Rocket Career Growth Illustration"
+              class="w-full h-52 rounded-2xl"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-9 flex flex-col gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-royal-gradient text-white rounded-3xl p-7 sm:p-8 relative overflow-hidden flex flex-col justify-between min-h-[220px]">
+              <div class="space-y-2.5 max-w-xs relative z-10">
+                <h3 class="text-xl sm:text-2xl font-extrabold">Skill Gaps</h3>
+                <p class="text-xs sm:text-sm text-sky-100 leading-relaxed">
+                  Essential Skills For Finance &amp; Accounting Jobs
+                </p>
+              </div>
+              <div class="pt-6 relative z-10">
+                <button
+                  type="button"
+                  onclick="openInquiryModal('Skill Gaps Assessment')"
+                  class="px-6 py-2.5 rounded-full border border-white/80 hover:bg-white hover:text-navy text-white font-semibold text-xs sm:text-sm"
+                >
+                  Contact Us
+                </button>
+              </div>
+              <div class="w-24 h-28 rounded-l-full bg-emerald-400/80 absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></div>
+            </div>
+
+            <div class="bg-skybrand-ice text-navy rounded-3xl p-7 sm:p-8 relative overflow-hidden flex flex-col justify-between min-h-[220px] border border-sky-100">
+              <div class="space-y-2.5 max-w-xs relative z-10">
+                <h3 class="text-xl sm:text-2xl font-extrabold text-navy-royal">Best Courses</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  How To Find Best Accounting Courses ?
+                </p>
+              </div>
+              <div class="pt-6 relative z-10">
+                <button
+                  type="button"
+                  onclick="openInquiryModal('Course Guidance')"
+                  class="px-6 py-2.5 rounded-full border border-slate-400 hover:border-navy hover:bg-navy hover:text-white text-navy font-semibold text-xs sm:text-sm"
+                >
+                  Contact Us
+                </button>
+              </div>
+              <div class="w-24 h-28 rounded-l-full bg-skybrand absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="bg-skybrand-ice rounded-3xl p-6 sm:p-8 border border-sky-100 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-4 flex flex-col justify-between h-full space-y-4">
+              <div class="space-y-2">
+                <h3 class="text-xl sm:text-2xl font-extrabold text-navy-royal">Learners</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  Hear From The Learners Of EU Karriere
+                </p>
+              </div>
+              <img
+                src=""
+                alt="Raised Hands Illustration"
+                class="w-full h-24 rounded-xl"
+              />
+            </div>
+
+            <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="relative rounded-2xl overflow-hidden bg-blue-700 h-48 sm:h-52 flex items-center justify-center">
+                <img
+                  src=""
+                  alt="EU Karriere Learner Review 1"
+                  class="w-full h-full img-dark-slot"
+                />
+                <button
+                  type="button"
+                  onclick="openVideoModal('Learner Story — Rahul K.', 'How practical UAE VAT &amp; Tally Prime training helped Rahul secure an Accounts Executive role in Dubai within 45 days.')"
+                  aria-label="Play Learner Review 1"
+                  class="w-11 h-11 rounded-full bg-skybrand text-white flex items-center justify-center absolute z-10 shadow-md"
+                >
+                  <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+
+              <div class="relative rounded-2xl overflow-hidden bg-blue-700 h-48 sm:h-52 flex items-center justify-center">
+                <img
+                  src=""
+                  alt="EU Karriere Learner Review 2"
+                  class="w-full h-full img-dark-slot"
+                />
+                <button
+                  type="button"
+                  onclick="openVideoModal('Learner Story — Fathima N.', 'Transitioning from a fresher to a certified KSA Taxation &amp; Zoho Books specialist with EU Karriere mentorship.')"
+                  aria-label="Play Learner Review 2"
+                  class="w-11 h-11 rounded-full bg-skybrand text-white flex items-center justify-center absolute z-10 shadow-md"
+                >
+                  <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modules" class="bg-slate-50/40 pt-14 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy text-center tracking-tight mb-10">
+        Software &amp; Industry modules
+      </h2>
+
+      <div class="space-y-4">
+        <div id="softwareRow1" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        </div>
+        <div id="softwareRow2" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-white border-t border-slate-100 pt-14 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
+
+        <div class="lg:col-span-3 space-y-4">
+          <a href="#home" class="flex items-center gap-3">
+            <img
+              src=""
+              alt="EU Karriere Footer Logo"
+              class="w-10 h-10 rounded-xl shrink-0"
+            />
+            <div class="leading-none">
+              <span class="block text-lg font-extrabold tracking-tight text-navy">EU</span>
+              <span class="block text-lg font-extrabold tracking-tight text-navy">KARRIERE<sup class="text-[9px] font-bold ml-0.5">TM</sup></span>
+            </div>
+          </a>
+          <p class="text-xs sm:text-sm text-slate-600 font-medium pt-2">
+            Copyright EU Karriere
+          </p>
+        </div>
+
+        <div class="lg:col-span-3 space-y-4">
+          <h3 class="text-sm font-extrabold text-navy">Get in Touch</h3>
+          <ul class="space-y-3.5 text-xs sm:text-sm text-slate-600">
+            <li class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-navy shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>Office #39, 3rd Floor<br />Adidas Building, Burjuman, Dubai</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-navy shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <a href="mailto:eukarriere@gmail.com" class="hover:text-navy">eukarriere@gmail.com</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-navy shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <span>00971 44 919 482<br />00971 50 278 0023</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 space-y-4">
+          <h3 class="text-sm font-extrabold text-navy">Courses</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 font-medium">
+            <li><button type="button" onclick="openCourseModalByIndex(0)" class="hover:text-navy text-left">Taxation &amp; VAT - UAE</button></li>
+            <li><button type="button" onclick="openCourseModalByIndex(1)" class="hover:text-navy text-left">Taxation &amp; VAT - KSA</button></li>
+            <li><button type="button" onclick="openCourseModalByIndex(2)" class="hover:text-navy text-left">Office Administration</button></li>
+            <li><button type="button" onclick="openCourseModalByIndex(3)" class="hover:text-navy text-left">Digital Marketing</button></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 space-y-4">
+          <h3 class="text-sm font-extrabold text-navy">Software modules</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 font-medium">
+            <li><a href="#modules" class="hover:text-navy">Tally prime</a></li>
+            <li><a href="#modules" class="hover:text-navy">Zoho books</a></li>
+            <li><a href="#modules" class="hover:text-navy">Advanced Excel</a></li>
+            <li><a href="#modules" class="hover:text-navy">Meta</a></li>
+            <li><a href="#modules" class="hover:text-navy">Notion</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 space-y-4">
+          <h3 class="text-sm font-extrabold text-navy">Follow us</h3>
+          <div class="flex lg:flex-col gap-3">
+            <!-- Instagram -->
+            <a href="#home" aria-label="Instagram" class="w-9 h-9 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-white flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#home" aria-label="Facebook" class="w-9 h-9 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-white flex items-center justify-center">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#home" aria-label="LinkedIn" class="w-9 h-9 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-white flex items-center justify-center">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.94 5a2 2 0 11-4-.002 2 2 0 014 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
+            </a>
+            <!-- TikTok -->
+            <a href="#home" aria-label="TikTok" class="w-9 h-9 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-white flex items-center justify-center">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="inquiryModal" class="hidden fixed inset-0 z-50 bg-navy/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-skybrand-ice text-navy-royal font-bold text-xs mb-2">
+            Start Your GCC Journey
+          </span>
+          <h3 class="text-2xl font-extrabold text-navy">Get in Touch</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Fill in your details below and our academic counselors will contact you shortly.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="closeInquiryModal()"
+          aria-label="Close Inquiry Modal"
+          class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-navy font-bold flex items-center justify-center"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="formStatusBox" class="hidden mb-4 p-4 rounded-2xl text-xs sm:text-sm font-semibold"></div>
+
+      <form id="eukarriereInquiryForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+        <div>
+          <label for="leadName" class="block text-xs font-bold text-navy mb-1.5">Full Name *</label>
+          <input
+            id="leadName"
+            name="fullName"
+            type="text"
+            required
+            placeholder="Enter your full name"
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-navy focus:outline-none focus:border-navy"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="leadEmail" class="block text-xs font-bold text-navy mb-1.5">Email Address *</label>
+            <input
+              id="leadEmail"
+              name="email"
+              type="email"
+              required
+              placeholder="you@example.com"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-navy focus:outline-none focus:border-navy"
+            />
+          </div>
+          <div>
+            <label for="leadPhone" class="block text-xs font-bold text-navy mb-1.5">Phone / WhatsApp *</label>
+            <input
+              id="leadPhone"
+              name="phone"
+              type="tel"
+              required
+              placeholder="+971 50 000 0000"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-navy focus:outline-none focus:border-navy"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="leadCountry" class="block text-xs font-bold text-navy mb-1.5">Target Destination</label>
+            <select
+              id="leadCountry"
+              name="targetCountry"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-navy bg-white focus:outline-none focus:border-navy"
+            >
+              <option value="UAE">United Arab Emirates (UAE)</option>
+              <option value="KSA">Saudi Arabia (KSA)</option>
+              <option value="Qatar">Qatar</option>
+              <option value="Other GCC">Other GCC Country</option>
+            </select>
+          </div>
+          <div>
+            <label for="leadCourse" class="block text-xs font-bold text-navy mb-1.5">Course / Interest</label>
+            <select
+              id="leadCourse"
+              name="courseInterest"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-navy bg-white focus:outline-none focus:border-navy"
+            >
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="leadMessage" class="block text-xs font-bold text-navy mb-1.5">Message (Optional)</label>
+          <textarea
+            id="leadMessage"
+            name="message"
+            rows="3"
+            placeholder="Tell us about your current qualification or career goal..."
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-navy focus:outline-none focus:border-navy"
+          ></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            onclick="closeInquiryModal()"
+            class="px-5 py-3 rounded-full border border-slate-200 text-slate-700 font-semibold text-sm"
+          >
+            Cancel
+          </button>
+          <button
+            id="submitInquiryBtn"
+            type="submit"
+            class="px-7 py-3 rounded-full bg-skybrand hover:bg-skybrand-bright text-navy font-bold text-sm"
+          >
+            Submit Inquiry
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="courseDetailModal" class="hidden fixed inset-0 z-50 bg-navy/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span id="modalCourseCategory" class="inline-block px-3 py-1 rounded-full bg-skybrand-ice text-navy-royal font-bold text-xs mb-2">
+            Advance Course In
+          </span>
+          <h3 id="modalCourseTitle" class="text-2xl font-extrabold text-navy">
+            Taxation &amp; VAT - UAE
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeCourseDetailModal()"
+          aria-label="Close Course Details"
+          class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-navy font-bold flex items-center justify-center"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="bg-skybrand-soft rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-4 border border-sky-100">
+        <div>
+          <span class="text-xs text-slate-500 block">Program Fee</span>
+          <span id="modalCourseFee" class="text-lg font-extrabold text-navy">₹ 26,000 + GST</span>
+        </div>
+        <div>
+          <span class="text-xs text-slate-500 block">Duration &amp; Access</span>
+          <span id="modalCourseDuration" class="text-sm font-bold text-navy">12 Months Access</span>
+        </div>
+      </div>
+
+      <div class="space-y-3 mb-6">
+        <h4 class="text-sm font-extrabold text-navy">Key Modules Covered</h4>
+        <ul id="modalCourseModules" class="space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+        </ul>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-3">
+        <button
+          type="button"
+          onclick="closeCourseDetailModal()"
+          class="px-5 py-3 rounded-full border border-slate-200 text-slate-700 font-semibold text-sm"
+        >
+          Close
+        </button>
+        <button
+          id="modalEnrollBtn"
+          type="button"
+          class="px-7 py-3 rounded-full bg-skybrand hover:bg-skybrand-bright text-navy font-bold text-sm"
+        >
+          Enroll / Request Brochure
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="videoPreviewModal" class="hidden fixed inset-0 z-50 bg-navy/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-xl border border-slate-200">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <h3 id="videoModalTitle" class="text-xl sm:text-2xl font-extrabold text-navy">
+          Opportunities In KSA
+        </h3>
+        <button
+          type="button"
+          onclick="closeVideoModal()"
+          aria-label="Close Video Preview"
+          class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-navy font-bold flex items-center justify-center"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="rounded-2xl bg-[#050505] p-6 text-center text-white mb-4 flex flex-col items-center justify-center min-h-[210px]">
+        <img
+          src=""
+          alt="Video Player Cover Frame"
+          class="w-full h-36 rounded-xl mb-3 img-dark-slot"
+        />
+        <p class="text-xs text-sky-300 font-semibold">
+          Video Player Ready — Attach your MP4 or YouTube embed URL here
+        </p>
+      </div>
+
+      <p id="videoModalDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+        Overview description.
+      </p>
+
+      <div class="flex justify-end gap-3">
+        <button
+          type="button"
+          onclick="closeVideoModal()"
+          class="px-5 py-2.5 rounded-full border border-slate-200 text-slate-700 font-semibold text-xs sm:text-sm"
+        >
+          Close
+        </button>
+        <button
+          type="button"
+          onclick="closeVideoModal(); openInquiryModal('GCC Career Briefing')"
+          class="px-6 py-2.5 rounded-full bg-skybrand text-navy font-bold text-xs sm:text-sm"
+        >
+          Speak With Advisor
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COURSES_DATA = [
+      {
+        id: "uae-tax",
+        prefix: "Advance Course In",
+        title: "Taxation & VAT - UAE",
+        fee: "₹ 26,000 + GST",
+        duration: "12 Months Access",
+        category: "Tax Expert",
+        alt: "Taxation & VAT - UAE Instructor Artwork",
+        modules: [
+          "UAE Federal Tax Authority (FTA) VAT Laws & Return Filing",
+          "UAE Corporate Tax Compliance & Registration",
+          "Practical Accounting in Tally Prime & Zoho Books",
+          "GCC Invoice Auditing & Financial Statement Preparation"
+        ]
+      },
+      {
+        id: "ksa-tax",
+        prefix: "Advance Course In",
+        title: "Taxation & VAT - KSA",
+        fee: "₹ 26,000 + GST",
+        duration: "12 Months Access",
+        category: "Accountant",
+        alt: "Taxation & VAT - KSA Instructor Artwork",
+        modules: [
+          "ZATCA E-Invoicing (Fatoorah) Phase 1 & Phase 2 Compliance",
+          "KSA VAT Computation, Return Submission & Withholding Tax",
+          "ERP Accounting Workflows with QuickBooks & Zoho Books",
+          "Saudi Labor & Commercial Accounting Standards"
+        ]
+      },
+      {
+        id: "office-admin",
+        prefix: "Advance Course In",
+        title: "Office Administration",
+        fee: "₹ 26,000 + GST",
+        duration: "12 Months Access",
+        category: "Office Administrator",
+        alt: "Office Administration Instructor Artwork",
+        modules: [
+          "Executive Operations, Documentation & Corporate Correspondence",
+          "Advanced MS Excel Dashboards, Pivot Tables & MIS Reporting",
+          "HR Coordination, Payroll Basics & PRO Documentation Support",
+          "Point of Sales (POS) & Inventory Coordination"
+        ]
+      },
+      {
+        id: "digital-marketing",
+        prefix: "Advance Course In",
+        title: "Digital Marketing",
+        fee: "₹ 26,000 + GST",
+        duration: "12 Months Access",
+        category: "Digital Marketer",
+        alt: "Digital Marketing Instructor Artwork",
+        modules: [
+          "Meta Ads Manager (Facebook & Instagram Performance Campaigns)",
+          "TikTok Business Ads & Short-Form Viral Content Strategy",
+          "Mailchimp Email Automation, CRM Funnels & Lead Generation",
+          "Google Analytics, SEO & GCC E-Commerce Growth Strategy"
+        ]
+      },
+      {
+        id: "hr-exec",
+        prefix: "Advance Course In",
+        title: "GCC HR & Payroll Management",
+        fee: "₹ 26,000 + GST",
+        duration: "12 Months Access",
+        category: "HR Executive",
+        alt: "GCC HR & Payroll Instructor Artwork",
+        modules: [
+          "UAE & KSA Labor Law Essentials & WPS Payroll Processing",
+          "End-of-Service Gratuity & Leave Settlement Calculations",
+          "Talent Acquisition, Onboarding & HRIS Documentation",
+          "Employee Relations & Performance Appraisal Systems"
+        ]
+      },
+      {
+        id: "growth-marketing",
+        prefix: "Advance Course In",
+        title: "Performance & Growth Marketing",
+        fee: "₹ 26,000 + GST",
+        duration: "12 Months Access",
+        category: "Growth Marketer",
+        alt: "Growth Marketing Instructor Artwork",
+        modules: [
+          "Full-Stack Paid Acquisition across Meta, Google & TikTok",
+          "Conversion Rate Optimization (CRO) & Landing Page Funnels",
+          "Zoho CRM Pipeline Automation & Retention Marketing",
+          "ROAS Scaling & GCC Consumer Market Analytics"
+        ]
+      }
+    ];
+
+    const ACHIEVERS_DATA = [
+      {
+        quote: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Odit, nisi inventore? Quod quas nihil totam! Reprehenderit similique aliquam, esse qui laudantium eos sunt est voluptates quod quos cupiditate atque magnam aperiam quae at sint eaque optio exercitationem eius quo architecto delectus ab, labore aut! Quia, tempore enim.",
+        author: "- Allen, CFA Charterholder"
+      },
+      {
+        quote: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Odit, nisi inventore? Quod quas nihil totam! Reprehenderit similique aliquam, esse qui laudantium eos sunt est voluptates quod quos cupiditate atque magnam aperiam quae at sint eaque optio exercitationem eius quo architecto delectus ab, labore aut! Quia, tempore enim.",
+        author: "- Nithin Mathew, Senior Accountant (Dubai)"
+      },
+      {
+        quote: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Odit, nisi inventore? Quod quas nihil totam! Reprehenderit similique aliquam, esse qui laudantium eos sunt est voluptates quod quos cupiditate atque magnam aperiam quae at sint eaque optio exercitationem eius quo architecto delectus ab, labore aut! Quia, tempore enim.",
+        author: "- Fathima R., Tax & Compliance Executive (Riyadh)"
+      }
+    ];
+
+    const JOURNEY_STEPS = [
+      {
+        badge: "Course Discovery",
+        title: "Find Your Course",
+        desc: "Select The Suitable Course, Subjects, Programs That Interest You."
+      },
+      {
+        badge: "GCC Placement",
+        title: "Choose Your Destination",
+        desc: "We Have Specialized Courses For UAE And KSA And Other Countries On Entire GCC Countries."
+      },
+      {
+        badge: "Hands-On Mastery",
+        title: "Master Industry Tools",
+        desc: "Practice Live Accounting, VAT Filing, And Digital Campaigns Using Real GCC Business Scenarios."
+      }
+    ];
+
+    const CATEGORIES_DATA = [
+      {
+        name: "Tax Expert",
+        courseTitle: "Taxation & VAT - UAE & KSA",
+        summary: "Selected Track: Tax Expert — Master UAE & KSA VAT compliance, corporate tax filing, and Tally/Zoho accounting workflows."
+      },
+      {
+        name: "Accountant",
+        courseTitle: "Taxation & VAT - KSA",
+        summary: "Selected Track: Accountant — Build job-ready proficiency in general ledger, financial reporting, QuickBooks, and Zoho Books."
+      },
+      {
+        name: "Digital Marketer",
+        courseTitle: "Digital Marketing",
+        summary: "Selected Track: Digital Marketer — Run profitable Meta, TikTok, and Mailchimp campaigns tailored for GCC brands."
+      },
+      {
+        name: "HR Executive",
+        courseTitle: "GCC HR & Payroll Management",
+        summary: "Selected Track: HR Executive — Master GCC labor laws, WPS payroll compliance, recruitment, and employee onboarding."
+      },
+      {
+        name: "Office Administrator",
+        courseTitle: "Office Administration",
+        summary: "Selected Track: Office Administrator — Excel in corporate operations, MIS Excel reporting, and executive coordination."
+      },
+      {
+        name: "Growth Marketer",
+        courseTitle: "Performance & Growth Marketing",
+        summary: "Selected Track: Growth Marketer — Scale customer acquisition, CRM funnels, and analytics for high-growth companies."
+      }
+    ];
+
+    const TEAM_DATA = [
+      {
+        name: "Mohammed Murshid",
+        role: "Financial Accounting"
+      },
+      {
+        name: "Ayesha Siddiqui",
+        role: "GCC Taxation & VAT Mentor"
+      },
+      {
+        name: "Rohan Varghese",
+        role: "ERP & Tally Prime Specialist"
+      },
+      {
+        name: "Sneha Nair",
+        role: "Digital & Growth Strategy Lead"
+      }
+    ];
+
+    const SOFTWARE_ROW_1 = [
+      "Tally Prime",
+      "Zoho Books",
+      "Intuit QuickBooks",
+      "Kitchen Tickets",
+      "Point Of Sales",
+      "Advanced Excel"
+    ];
+
+    const SOFTWARE_ROW_2 = [
+      "MS Office",
+      "MS Power Point",
+      "Meta",
+      "Mailchimp",
+      "TikTok",
+      "Zoho CRM"
+    ];
+
+    let showAllCourses = false;
+    let activeCategoryFilter = null;
+    let currentAchieverIndex = 0;
+    let currentJourneyIndex = 0;
+    let selectedCategoryName = "Tax Expert";
+    let currentTeamIndex = 0;
+
+    function renderCourses() {
+      const grid = document.getElementById("trendingCoursesGrid");
+      const label = document.getElementById("coursesFilterLabel");
+      const exploreBtn = document.getElementById("exploreAllBtn");
+      const resetBtn = document.getElementById("resetCourseFilterBtn");
+
+      let listToRender = COURSES_DATA;
+
+      if (activeCategoryFilter) {
+        listToRender = COURSES_DATA.filter(c => c.category === activeCategoryFilter);
+        label.textContent = `Filtered by category: ${activeCategoryFilter}`;
+        resetBtn.classList.remove("hidden");
+      } else {
+        resetBtn.classList.add("hidden");
+        if (!showAllCourses) {
+          listToRender = COURSES_DATA.slice(0, 4);
+          label.textContent = "Showing top 4 trending GCC certification programs";
+          exploreBtn.textContent = "Explore All";
+        } else {
+          label.textContent = `Showing all ${COURSES_DATA.length} certification programs`;
+          exploreBtn.textContent = "Show Less";
+        }
+      }
+
+      grid.innerHTML = listToRender.map((course) => {
+        const originalIndex = COURSES_DATA.findIndex(item => item.id === course.id);
+        return `
+          <article class="bg-white rounded-3xl p-5 shadow-sm border border-sky-100 flex flex-col justify-between">
+            <div>
+              <!-- Top Card Artwork Slot (Empty src="" as requested) -->
+              <div class="rounded-2xl overflow-hidden mb-5">
+                <img
+                  src=""
+                  alt="${course.alt}"
+                  class="w-full h-44 rounded-2xl"
+                />
+              </div>
+
+              <!-- Course Meta -->
+              <p class="text-xs font-semibold text-slate-400">${course.prefix}</p>
+              <h3 class="text-lg font-extrabold text-navy mt-1 mb-4 leading-snug">
+                ${course.title}
+              </h3>
+
+              <!-- Pricing & Duration -->
+              <div class="space-y-2.5 text-xs sm:text-sm font-bold text-slate-700">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-base font-extrabold text-navy w-5 text-center">₹</span>
+                  <span>${course.fee.replace("₹ ", "")}</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-navy shrink-0 ml-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  <span>${course.duration}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- View Details Action -->
+            <div class="pt-5 mt-4 border-t border-slate-100">
+              <button
+                type="button"
+                onclick="openCourseModalByIndex(${originalIndex})"
+                class="text-xs sm:text-sm font-extrabold text-navy border-b-2 border-skybrand pb-0.5 hover:text-navy-royal"
+              >
+                View Details
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleExploreAllCourses() {
+      activeCategoryFilter = null;
+      showAllCourses = !showAllCourses;
+      renderCourses();
+    }
+
+    function resetCourseFilter() {
+      activeCategoryFilter = null;
+      showAllCourses = false;
+      renderCourses();
+    }
+
+    function renderAchiever() {
+      const item = ACHIEVERS_DATA[currentAchieverIndex];
+      document.getElementById("achieverQuote").textContent = item.quote;
+      document.getElementById("achieverAuthor").textContent = item.author;
+      document.getElementById("achieverCounter").textContent = `${currentAchieverIndex + 1} / ${ACHIEVERS_DATA.length}`;
+    }
+
+    function nextAchiever() {
+      currentAchieverIndex = (currentAchieverIndex + 1) % ACHIEVERS_DATA.length;
+      renderAchiever();
+    }
+
+    function prevAchiever() {
+      currentAchieverIndex = (currentAchieverIndex - 1 + ACHIEVERS_DATA.length) % ACHIEVERS_DATA.length;
+      renderAchiever();
+    }
+
+    function renderJourneyStep() {
+      const current = JOURNEY_STEPS[currentJourneyIndex];
+      const next = JOURNEY_STEPS[(currentJourneyIndex + 1) % JOURNEY_STEPS.length];
+
+      document.getElementById("journeyBadge").textContent = current.badge;
+      document.getElementById("journeyTitle").textContent = current.title;
+      document.getElementById("journeyDesc").textContent = current.desc;
+
+      document.getElementById("journeyNextBadge").textContent = next.badge;
+      document.getElementById("journeyNextTitle").textContent = next.title;
+      document.getElementById("journeyNextDesc").textContent = next.desc;
+
+      document.getElementById("journeyStepIndicator").textContent = `Step ${currentJourneyIndex + 1} / ${JOURNEY_STEPS.length}`;
+    }
+
+    function nextJourneyStep() {
+      currentJourneyIndex = (currentJourneyIndex + 1) % JOURNEY_STEPS.length;
+      renderJourneyStep();
+    }
+
+    function prevJourneyStep() {
+      currentJourneyIndex = (currentJourneyIndex - 1 + JOURNEY_STEPS.length) % JOURNEY_STEPS.length;
+      renderJourneyStep();
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById("categoryPillsGrid");
+      const activeObj = CATEGORIES_DATA.find(c => c.name === selectedCategoryName) || CATEGORIES_DATA[0];
+
+      document.getElementById("selectedCategorySummary").innerHTML = activeObj.summary.replace(
+        activeObj.name,
+        `<strong class="text-navy">${activeObj.name}</strong>`
+      );
+      document.getElementById("categoryCourseTitle").textContent = activeObj.courseTitle;
+
+      grid.innerHTML = CATEGORIES_DATA.map((cat) => {
+        const isActive = cat.name === selectedCategoryName;
+        const btnClasses = isActive
+          ? "bg-royal-gradient text-white shadow-sm border border-blue-900"
+          : "bg-white text-navy hover:bg-sky-50 border border-white shadow-sm";
+
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat.name}')"
+            class="px-5 py-4 rounded-xl font-bold text-xs sm:text-sm text-center ${btnClasses}"
+          >
+            ${cat.name}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(categoryName) {
+      selectedCategoryName = categoryName;
+      renderCategories();
+    }
+
+    function filterCoursesBySelectedCategory() {
+      activeCategoryFilter = selectedCategoryName;
+      renderCourses();
+      const section = document.getElementById("courses");
+      if (section) {
+        window.scrollTo(0, section.offsetTop);
+      }
+    }
+
+    function renderTeam() {
+      const primary = TEAM_DATA[currentTeamIndex];
+      const secondary = TEAM_DATA[(currentTeamIndex + 1) % TEAM_DATA.length];
+
+      document.getElementById("teamPrimaryName").textContent = primary.name;
+      document.getElementById("teamPrimaryRole").textContent = primary.role;
+      document.getElementById("teamSecondaryName").textContent = secondary.name;
+      document.getElementById("teamSecondaryRole").textContent = secondary.role;
+      document.getElementById("teamCounter").textContent = `${currentTeamIndex + 1} / ${TEAM_DATA.length}`;
+    }
+
+    function nextTeamMember() {
+      currentTeamIndex = (currentTeamIndex + 1) % TEAM_DATA.length;
+      renderTeam();
+    }
+
+    function prevTeamMember() {
+      currentTeamIndex = (currentTeamIndex - 1 + TEAM_DATA.length) % TEAM_DATA.length;
+      renderTeam();
+    }
+
+    function renderSoftwareModules() {
+      const createPillHTML = (label) => `
+        <div class="bg-white rounded-2xl px-5 py-3.5 border border-slate-200/80 shadow-sm flex items-center gap-3">
+          <img
+            src=""
+            alt="${label} Icon"
+            class="w-7 h-7 rounded-md shrink-0"
+          />
+          <span class="text-xs sm:text-sm font-bold text-navy whitespace-nowrap">${label}</span>
+        </div>
+      `;
+
+      document.getElementById("softwareRow1").innerHTML = SOFTWARE_ROW_1.map(createPillHTML).join("");
+      document.getElementById("softwareRow2").innerHTML = SOFTWARE_ROW_2.map(createPillHTML).join("");
+    }
+
+    function populateInquiryCourseOptions() {
+      const select = document.getElementById("leadCourse");
+      const options = COURSES_DATA.map(c => `<option value="${c.title}">${c.title}</option>`).join("");
+      select.innerHTML = options + `<option value="General Career Counseling">General Career Counseling</option>`;
+    }
+
+    function setActiveNav(navKey) {
+      document.querySelectorAll(".nav-pill").forEach((el) => {
+        if (el.dataset.nav === navKey) {
+          el.classList.add("bg-skybrand-soft");
+        } else {
+          el.classList.remove("bg-skybrand-soft");
+        }
+      });
+    }
+
+    function toggleMobileMenu() {
+      const panel = document.getElementById("mobileNavPanel");
+      panel.classList.toggle("hidden");
+    }
+
+    function openInquiryModal(preselectedTopic) {
+      const modal = document.getElementById("inquiryModal");
+      const courseSelect = document.getElementById("leadCourse");
+      const statusBox = document.getElementById("formStatusBox");
+
+      statusBox.classList.add("hidden");
+      statusBox.textContent = "";
+
+      if (preselectedTopic) {
+        const exists = Array.from(courseSelect.options).some(opt => opt.value === preselectedTopic);
+        if (!exists) {
+          const opt = document.createElement("option");
+          opt.value = preselectedTopic;
+          opt.textContent = preselectedTopic;
+          courseSelect.appendChild(opt);
+        }
+        courseSelect.value = preselectedTopic;
+      }
+
+      modal.classList.remove("hidden");
+    }
+
+    function closeInquiryModal() {
+      document.getElementById("inquiryModal").classList.add("hidden");
+    }
+
+    function openCourseModalByIndex(index) {
+      const course = COURSES_DATA[index] || COURSES_DATA[0];
+      document.getElementById("modalCourseCategory").textContent = course.prefix;
+      document.getElementById("modalCourseTitle").textContent = course.title;
+      document.getElementById("modalCourseFee").textContent = course.fee;
+      document.getElementById("modalCourseDuration").textContent = course.duration;
+
+      document.getElementById("modalCourseModules").innerHTML = course.modules
+        .map(m => `<li>${m}</li>`)
+        .join("");
+
+      const enrollBtn = document.getElementById("modalEnrollBtn");
+      enrollBtn.onclick = function () {
+        closeCourseDetailModal();
+        openInquiryModal(course.title);
+      };
+
+      document.getElementById("courseDetailModal").classList.remove("hidden");
+    }
+
+    function closeCourseDetailModal() {
+      document.getElementById("courseDetailModal").classList.add("hidden");
+    }
+
+    function openVideoModal(title, description) {
+      document.getElementById("videoModalTitle").textContent = title;
+      document.getElementById("videoModalDesc").textContent = description;
+      document.getElementById("videoPreviewModal").classList.remove("hidden");
+    }
+
+    function closeVideoModal() {
+      document.getElementById("videoPreviewModal").classList.add("hidden");
+    }
+
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const form = event.target;
+      const statusBox = document.getElementById("formStatusBox");
+      const submitBtn = document.getElementById("submitInquiryBtn");
+
+      const formData = {
+        fullName: form.fullName.value.trim(),
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim(),
+        targetCountry: form.targetCountry.value,
+        courseInterest: form.courseInterest.value,
+        message: form.message.value.trim(),
+        submittedAt: new Date().toISOString()
+      };
+
+      if (!formData.fullName || !formData.email || !formData.phone) {
+        statusBox.className = "mb-4 p-4 rounded-2xl text-xs sm:text-sm font-semibold bg-red-50 text-red-700 border border-red-200";
+        statusBox.textContent = "Please fill in your Full Name, Email Address, and Phone Number.";
+        statusBox.classList.remove("hidden");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      try {
+        console.log("EU KARRIERE Form Submission Payload:", formData);
+
+        statusBox.className = "mb-4 p-4 rounded-2xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
+        statusBox.textContent = `Thank you, ${formData.fullName}! Your inquiry for "${formData.courseInterest}" has been recorded.`;
+        statusBox.classList.remove("hidden");
+
+        form.reset();
+      } catch (error) {
+        console.error("Form submission error:", error);
+        statusBox.className = "mb-4 p-4 rounded-2xl text-xs sm:text-sm font-semibold bg-red-50 text-red-700 border border-red-200";
+        statusBox.textContent = "Something went wrong while submitting your inquiry. Please try again.";
+        statusBox.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Inquiry";
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderCourses();
+      renderAchiever();
+      renderJourneyStep();
+      renderCategories();
+      renderTeam();
+      renderSoftwareModules();
+      populateInquiryCourseOptions();
+    });
+  </script>
+</body>
+</html>
